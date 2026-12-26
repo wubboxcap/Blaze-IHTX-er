@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blaze IHTXer</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="mark" aria-hidden="true">B</div>
+      <div><p class="eyebrow">MEDIA WORKSPACE</p><h1>Blaze IHTXer</h1></div>
+      <span class="badge" id="fps-badge">60 FPS</span>
+    </header>
+    <form id="editor">
+      <section class="panel">
+        <div class="section-title"><span class="number">01</span><h2>Source video</h2></div>
+        <label class="file-field" for="source"><strong>Choose video file</strong><span>MP4, MOV or WebM</span></label>
+        <input id="source" type="file" accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm" required>
+        <p id="source-info" class="muted" aria-live="polite">No file selected.</p>
+        <p id="output-config" class="muted" aria-live="polite">Output settings will be selected when you choose a video.</p>
+      </section>
+      <section class="panel">
+        <div class="section-title"><span class="number">02</span><h2>Video effects</h2></div>
+        <div id="layers"></div>
+        <button type="button" id="add-layer">+ Add Effect Layer</button>
+      </section>
+      <section class="panel">
+        <div class="section-title"><span class="number">03</span><h2>Audio FX</h2></div>
+        <article class="layer">
+          <h3>MultiPitch</h3>
+          <p class="muted">Pitch shifts are summed and clamped to the audio range on each pass.</p>
+          <div id="pitch-list"></div>
+          <button type="button" id="add-pitch">+ Add Pitch</button>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="section-title"><span class="number">04</span><h2>Effect chain management</h2></div>
+        <div class="actions">
+          <button type="button" id="save-chain">Save Effect Chain</button>
+          <button type="button" id="load-chain">Load Effect Chain</button>
+          <input id="chain-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-title"><span class="number">05</span><h2>Export settings</h2></div>
+        <div class="settings">
+          <label>Effect repetitions<input id="repetitions" type="number" min="1" max="1000" step="1" value="1" required></label>
+          <label>Duration (seconds)<input id="duration" type="number" min="0" step="any" value="0" required><small>0 uses the full video length</small></label>
+          <label>Frame rate<input id="output-fps" value="60 fps requested" disabled></label>
+        </div>
+        <label class="check"><input id="reverse" type="checkbox"> Reverse concat order</label>
+        <p class="muted">Each export applies the chain again to the previous export. Reverse concat changes export order without reversing playback.</p>
+      </section>
+      <section class="panel output">
+        <div class="section-title"><span class="number">06</span><h2>Process &amp; export</h2></div>
+        <div class="actions"><button class="primary" id="process" type="submit">Process</button><button id="cancel" type="button" hidden>Cancel</button></div>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <p id="status" role="status" class="muted">Ready when you are.</p>
+        <video id="result" controls playsinline hidden></video>
+        <a id="download" class="download" hidden>Download Video</a>
+      </section>
+    </form>
+  </main>
+  <script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>
